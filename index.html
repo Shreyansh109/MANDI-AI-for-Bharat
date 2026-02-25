@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>AI for Bharat - Crop Price Advisor</title>
+  <title>CROP PRICE & MARKET ADVISOR</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -76,6 +76,15 @@
   <div class="footer">
     <div data-i18n="project"></div>
   </div>
+</div>
+
+<!-- DISCLAIMER MODAL -->
+<div class="disclaimer-overlay" id="disclaimerOverlay"></div>
+<div class="disclaimer-modal" id="disclaimerModal" role="dialog" aria-modal="true" aria-labelledby="disclaimerTitle">
+  <div class="disclaimer-modal-icon">⚠️</div>
+  <h2 class="disclaimer-modal-title" id="disclaimerTitle" data-i18n="disclaimerTitle"></h2>
+  <p class="disclaimer-modal-body" data-i18n="disclaimerBody"></p>
+  <button class="disclaimer-modal-btn" id="disclaimerBtn" onclick="closeDisclaimer()" data-i18n="disclaimerBtn"></button>
 </div>
 
 <!-- LANGUAGE DRAWER -->

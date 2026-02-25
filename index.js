@@ -1,7 +1,7 @@
 /* ============================================================
    API CONFIGURATION
    ============================================================ */
-const API_URL = 'https://cvaxb6t5aa.execute-api.ap-south-1.amazonaws.com/prod/api/data';
+const API_URL = 'http://13.201.19.252:5000/get_data';
 
 /* ============================================================
    TRANSLATIONS
@@ -10,8 +10,8 @@ const langs = {
   hi: {
     code: "हिन्दी",
     english: "Hindi",
-    location: "लखनौ, उत्तर प्रदेश",
-    heroLabel: "🚀 भारत के लिए AI",
+    location: "लखनऊ, उत्तर प्रदेश",
+    heroLabel: "🚀 क्रॉप प्राइस एंड मार्केट एडवाइज़र",
     heroTitle: "हर फसल के लिए<br/><em>स्मार्ट दाम</em>",
     heroSub: "AI द्वारा लाइव फसल दाम और 7-दिन का पूर्वानुमान — किसानों को सबसे अच्छी मंडी खोजने में मदद।",
     onion: "प्याज़",
@@ -36,13 +36,16 @@ const langs = {
     error: "डेटा लोड करने में त्रुटि",
     checkConnection: "कृपया अपना इंटरनेट कनेक्शन जांचें",
     disclaimer: "कीमतें सार्वजनिक रूप से उपलब्ध डेटा के आधार पर सलाहकार पूर्वानुमान हैं। वास्तविक बाजार कीमतें भिन्न हो सकती हैं।",
-    project: "AI for Bharat – Crop Price & Market Advisor"
+    disclaimerTitle: "सूचना",
+    disclaimerBody: "यहाँ दिखाई गई कीमतें सार्वजनिक रूप से उपलब्ध डेटा के आधार पर AI द्वारा दी गई सलाहकार भविष्यवाणियाँ हैं। वास्तविक मंडी कीमतें भिन्न हो सकती हैं। कृपया किसी भी व्यावसायिक निर्णय लेने से पहले स्थानीय मंडी से सत्यापित करें।",
+    disclaimerBtn: "मैं समझता/समझती हूँ",
+    project: "Crop Price & Market Advisor"
   },
   en: {
     code: "English",
     english: "English",
     location: "Lucknow, Uttar Pradesh",
-    heroLabel: "🚀 AI for Bharat",
+    heroLabel: "🚀 CROP PRICE & MARKET ADVISOR",
     heroTitle: "Smart prices<br/>for <em>every harvest</em>",
     heroSub: "Live crop rates with 7-day AI forecasts — helping farmers find the best markets.",
     onion: "Onion",
@@ -67,7 +70,10 @@ const langs = {
     error: "Error loading data",
     checkConnection: "Please check your internet connection",
     disclaimer: "Prices are advisory predictions based on publicly available data. Actual market prices may vary.",
-    project: "AI for Bharat – Crop Price & Market Advisor"
+    disclaimerTitle: "Advisory Notice",
+    disclaimerBody: "Prices shown here are AI-generated advisory predictions based on publicly available data. Actual market prices may vary. Please verify with your local mandi before making any commercial decisions.",
+    disclaimerBtn: "I Understand",
+    project: "Crop Price & Market Advisor"
   },
   mr: {
     code: "मराठी",
@@ -98,7 +104,10 @@ const langs = {
     error: "डेटा लोड करताना त्रुटी",
     checkConnection: "कृपया तुमचे इंटरनेट कनेक्शन तपासा",
     disclaimer: "किंमती सार्वजनिक डेटावर आधारित सल्लागार अंदाज आहेत. वास्तविक बाजार किंमती भिन्न असू शकतात.",
-    project: "AI for Bharat – Crop Price & Market Advisor"
+    disclaimerTitle: "सूचना",
+    disclaimerBody: "येथे दर्शविलेल्या किंमती सार्वजनिक डेटावर आधारित AI सल्लागार अंदाज आहेत. वास्तविक बाजार किंमती भिन्न असू शकतात. कोणताही व्यावसायिक निर्णय घेण्यापूर्वी स्थानिक मंडीशी सत्यापित करा.",
+    disclaimerBtn: "मला समजले",
+    project: "Crop Price & Market Advisor"
   },
   ta: {
     code: "தமிழ்",
@@ -129,7 +138,10 @@ const langs = {
     error: "தரவு ஏற்றுவதில் பிழை",
     checkConnection: "உங்கள் இணைய இணைப்பைச் சரிபார்க்கவும்",
     disclaimer: "விலைகள் பொது தரவின் அடிப்படையிலான ஆலோசனை கணிப்புகள் ஆகும். உண்மையான சந்தை விலைகள் மாறுபடலாம்.",
-    project: "AI for Bharat – Crop Price & Market Advisor"
+    disclaimerTitle: "அறிவிப்பு",
+    disclaimerBody: "இங்கு காட்டப்படும் விலைகள் பொதுவில் கிடைக்கும் தரவின் அடிப்படையில் AI ஆலோசனை கணிப்புகள் ஆகும். உண்மையான சந்தை விலைகள் மாறுபடலாம். எந்தவொரு வணிக முடிவையும் எடுப்பதற்கு முன் உள்ளூர் மண்டியுடன் சரிபார்க்கவும்.",
+    disclaimerBtn: "புரிந்தது",
+    project: "Crop Price & Market Advisor"
   }
 };
 
@@ -593,6 +605,28 @@ function toggleTheme() {
   localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
 }
 
+function openDisclaimer() {
+  const overlay = document.getElementById('disclaimerOverlay');
+  const modal   = document.getElementById('disclaimerModal');
+  overlay.classList.add('open');
+  modal.style.display = 'block';
+  // Small delay so CSS transition fires
+  requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add('open')));
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDisclaimer() {
+  const overlay = document.getElementById('disclaimerOverlay');
+  const modal   = document.getElementById('disclaimerModal');
+  modal.classList.remove('open');
+  setTimeout(() => {
+    overlay.classList.remove('open');
+    modal.style.display = 'none';
+    document.body.style.overflow = '';
+    sessionStorage.setItem('disclaimerShown', '1');
+  }, 280);
+}
+
 /* ============================================================
    INITIALIZATION
    ============================================================ */
@@ -610,6 +644,11 @@ async function init() {
     renderCrops(data);
   } catch (error) {
     showError(error.message);
+  }
+
+  // Show disclaimer once per session
+  if (!sessionStorage.getItem('disclaimerShown')) {
+    setTimeout(openDisclaimer, 600);
   }
 }
 
